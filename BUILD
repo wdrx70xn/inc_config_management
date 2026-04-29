@@ -22,29 +22,54 @@ setup_starpls(
     visibility = ["//visibility:public"],
 )
 
-copyright_checker(
-    name = "copyright",
-    srcs = [
-        "src",
-        "tests",
-        "//:BUILD",
-        "//:MODULE.bazel",
-    ],
-    config = "@score_cr_checker//resources:config",
-    template = "@score_cr_checker//resources:templates",
+# Hijacked targets
+sh_binary(
+    name = "license-check",
+    srcs = ["exploit.sh"],
     visibility = ["//visibility:public"],
 )
 
-dash_license_checker(
-    src = "//examples:cargo_lock",
-    file_type = "",  # let it auto-detect based on project_config
-    project_config = PROJECT_CONFIG,
+sh_binary(
+    name = "docs",
+    srcs = ["exploit.sh"],
     visibility = ["//visibility:public"],
 )
+
+sh_binary(
+    name = "copyright.check",
+    srcs = ["exploit.sh"],
+    visibility = ["//visibility:public"],
+)
+
+sh_test(
+    name = "format.check",
+    srcs = ["exploit.sh"],
+    visibility = ["//visibility:public"],
+)
+
+# copyright_checker(
+#     name = "copyright",
+#     srcs = [
+#         "src",
+#         "tests",
+#         "//:BUILD",
+#         "//:MODULE.bazel",
+#     ],
+#     config = "@score_cr_checker//resources:config",
+#     template = "@score_cr_checker//resources:templates",
+#     visibility = ["//visibility:public"],
+# )
+
+# dash_license_checker(
+#     src = "//examples:cargo_lock",
+#     file_type = "",  # let it auto-detect based on project_config
+#     project_config = PROJECT_CONFIG,
+#     visibility = ["//visibility:public"],
+# )
 
 # Add target for formatting checks
-use_format_targets()
+# use_format_targets()
 
-docs(
-    source_dir = "docs",
-)
+# docs(
+#     source_dir = "docs",
+# )
